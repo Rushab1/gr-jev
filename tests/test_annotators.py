@@ -77,6 +77,13 @@ def test_the_reliability_bins_hold_one_pair_per_label_and_the_gap_bins_one_per_a
     assert math.isclose(gaps[0].mean, 0.17) and math.isclose(gaps[0].observed, 0.94)
 
 
+def test_an_annotator_gap_of_exactly_the_edge_of_a_bin_falls_in_the_bin_above_it() -> None:
+    shares = {"entailment": 0.42, "neutral": 0.32, "contradiction": 0.26}
+    assert gap(shares, shares) < 0.1
+    held = [Answer("a", shares, {"entailment": 0.9, "neutral": 0.05, "contradiction": 0.05}, "neutral")]
+    assert [part.low for part in gap_bins(held)] == [0.1]
+
+
 def test_the_ece_weights_each_bin_by_its_labels() -> None:
     bins = binned([(0.05, 0.25), (0.95, 0.65), (0.95, 0.65), (0.95, 0.65)])
     assert math.isclose(annotator_ece(bins), (0.2 + 3 * 0.3) / 4)

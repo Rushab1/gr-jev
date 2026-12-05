@@ -12,7 +12,7 @@ Multiple valid alternatives can differ in relevance and need not get equal proba
 
 \addlinespace
 TypeSafe and OpenAI describe a Choice question as selecting one option. Using its probabilities to select several choices goes beyond that use.
-& The providers suggest a threshold on these probabilities. TypeSafe's documentation sends a ticket to a second team when that team's probability is above 0.25, in an example with three choices (Section~\ref{sec:setup}).
+& The providers suggest a threshold on these probabilities. TypeSafe's documentation sends a ticket to a second team when that team's probability is above 0.25, in an example with three choices (Table~\ref{tab:typesafe}).
 \\
 
 \addlinespace
@@ -37,7 +37,7 @@ Differing probabilities over identical choices can come from the random ids.
 
 \addlinespace
 ECE without the bin from 0 to 0.1 is not the usual ECE. Calibration of yes/no answers does not show calibration of the list probabilities.
-& We report the ECE with and without that bin. The dataset is imbalanced because there are about 5x more ditractors than correct choices. Hence, calibration failures on the correct choice class, is largely hidden by the large share of examples in the majority distractor class. Excluding the majority class is crucial to understand calibration failure on intermediate probabilities. An analogy is that when accuracy is high, looking at the confusion matrix and F1 can still show critical modes of failure.
+& We report the ECE with and without that bin. The dataset is imbalanced because there are about 4x more distractors than correct choices. Hence, calibration failures on the correct choice class, is largely hidden by the large share of examples in the majority distractor class. Excluding the majority class is crucial to understand calibration failure on intermediate probabilities. An analogy is that when accuracy is high, looking at the confusion matrix and F1 can still show critical modes of failure.
 The ECE without the first bin is a conditional calibration error over the other answers. (Appendix~\ref{app:calibration}).
 \\
 

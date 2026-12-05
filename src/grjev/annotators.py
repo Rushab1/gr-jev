@@ -17,6 +17,7 @@ from grjev.constants import (
     ANNOTATOR_SMALLEST_PROBABILITY,
     ANNOTATOR_TITLES,
     MODEL_TITLES,
+    PROBABILITY_DECIMALS,
     PROCESSED_DIRS,
     RESULTS_DIR,
     TEST_FILES,
@@ -170,10 +171,10 @@ def reliability_bins(answers: Sequence[Answer]) -> list[Bin]:
 
 
 def gap_bins(answers: Sequence[Answer]) -> list[Bin]:
-    """Return the bins of every answer by the annotators' gap, against the model's gap on the same two labels."""
-    return binned(
-        [(gap(answer.shares, answer.shares), abs(gap(answer.shares, answer.probabilities))) for answer in answers]
-    )
+    """Return the bins of every answer by the annotators' gap, against the model's gap on the same two labels. The
+    annotators' gap is rounded first, since a difference of two vote shares can fall just below the edge of a bin."""
+    pairs = [(gap(answer.shares, answer.shares), abs(gap(answer.shares, answer.probabilities))) for answer in answers]
+    return binned([(round(placed, PROBABILITY_DECIMALS), observed) for placed, observed in pairs])
 
 
 def annotator_ece(bins: Sequence[Bin]) -> float:
