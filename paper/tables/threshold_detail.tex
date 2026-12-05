@@ -1,32 +1,29 @@
-\begin{tabular}{lllrrrrrr}
+\begin{tabular}{llrrrrrr}
 \toprule
-Model & Dataset & Setting & Threshold & Ranked & Exact among ranked & Precision & Recall & Best F1 \\
+Model & Setting & Threshold & Ranked & Exact among ranked & Precision & Recall & Best F1 \\
 \midrule
-Jev & MetaTool & List & \textbf{0.02} & 0.72 & \textbf{0.77} & 0.85 & 0.87 & 0.86 (0.02) \\
- & MetaTool & Yes/no & 0.35 & 0.52 & 0.59 & 0.70 & 0.83 & 0.78 (0.25) \\
+\multicolumn{8}{l}{\emph{MetaTool}} \\
+Jev & List & \textbf{0.02} & 0.72 & \textbf{0.77} & 0.85 & 0.87 & 0.86 (0.02) \\
+ & Yes/no & 0.35 & 0.52 & 0.59 & 0.70 & 0.83 & 0.78 (0.25) \\
+Liquid d1 & List & \textbf{0.07} & 0.67 & \textbf{0.62} & 0.80 & 0.81 & 0.81 (0.04) \\
+ & Yes/no & 0.60 & 0.61 & 0.63 & 0.76 & 0.81 & 0.79 (0.47) \\
+GPT-6 Luna Decisions & List & 0.05 & 0.59 & 0.66 & 0.77 & 0.78 & 0.78 (0.05) \\
+ & Yes/no & 0.10 & 0.42 & 0.57 & 0.68 & 0.74 & 0.71 (0.12) \\
 \midrule
-Liquid d1 & MetaTool & List & \textbf{0.07} & 0.67 & \textbf{0.62} & 0.80 & 0.81 & 0.81 (0.04) \\
- & MetaTool & Yes/no & 0.60 & 0.61 & 0.63 & 0.76 & 0.81 & 0.79 (0.47) \\
+\multicolumn{8}{l}{\emph{HotpotQA}} \\
+Jev & List & 0.03 & 0.83 & \textbf{0.77} & 0.85 & 0.91 & 0.88 (0.04) \\
+ & Yes/no & 0.13 & 0.57 & 0.51 & 0.52 & 0.85 & 0.66 (0.19) \\
+Liquid d1 & List & 0.03 & 0.85 & 0.76 & 0.85 & 0.91 & 0.88 (0.04) \\
+ & Yes/no & 0.06 & 0.55 & \textbf{0.49} & 0.53 & 0.82 & 0.65 (0.09) \\
+GPT-6 Luna Decisions & List & 0.06 & 0.71 & 0.67 & 0.82 & 0.82 & 0.82 (0.08) \\
+ & Yes/no & \textbf{0.05} & 0.51 & 0.53 & 0.55 & 0.79 & 0.65 (0.13) \\
 \midrule
-GPT-6 Luna Decisions & MetaTool & List & 0.05 & 0.59 & 0.66 & 0.77 & 0.78 & 0.78 (0.05) \\
- & MetaTool & Yes/no & 0.10 & 0.42 & 0.57 & 0.68 & 0.74 & 0.71 (0.12) \\
-\midrule
-Jev & HotpotQA & List & 0.03 & 0.83 & \textbf{0.77} & 0.85 & 0.91 & 0.88 (0.04) \\
- & HotpotQA & Yes/no & 0.13 & 0.57 & 0.51 & 0.52 & 0.85 & 0.66 (0.19) \\
-\midrule
-Liquid d1 & HotpotQA & List & 0.03 & 0.85 & 0.76 & 0.85 & 0.91 & 0.88 (0.04) \\
- & HotpotQA & Yes/no & 0.06 & 0.55 & \textbf{0.49} & 0.53 & 0.82 & 0.65 (0.09) \\
-\midrule
-GPT-6 Luna Decisions & HotpotQA & List & 0.06 & 0.71 & 0.67 & 0.82 & 0.82 & 0.82 (0.08) \\
- & HotpotQA & Yes/no & \textbf{0.05} & 0.51 & 0.53 & 0.55 & 0.79 & 0.65 (0.13) \\
-\midrule
-Jev & ECtHR & List & 0.03 & 0.76 & 0.68 & 0.82 & 0.91 & 0.86 (0.03) \\
- & ECtHR & Yes/no & 0.53 & 0.70 & 0.63 & 0.83 & 0.82 & 0.83 (0.45) \\
-\midrule
-Liquid d1 & ECtHR & List & 0.04 & 0.73 & 0.67 & 0.82 & 0.84 & 0.84 (0.02) \\
- & ECtHR & Yes/no & \textbf{0.63} & 0.76 & \textbf{0.71} & 0.85 & 0.89 & 0.87 (0.57) \\
-\midrule
-GPT-6 Luna Decisions & ECtHR & List & 0.04 & 0.70 & 0.69 & 0.84 & 0.84 & 0.84 (0.04) \\
- & ECtHR & Yes/no & 0.31 & 0.64 & 0.60 & 0.78 & 0.81 & 0.80 (0.18) \\
+\multicolumn{8}{l}{\emph{ECtHR}} \\
+Jev & List & 0.03 & 0.76 & 0.68 & 0.82 & 0.91 & 0.86 (0.03) \\
+ & Yes/no & 0.53 & 0.70 & 0.63 & 0.83 & 0.82 & 0.83 (0.45) \\
+Liquid d1 & List & 0.04 & 0.73 & 0.67 & 0.82 & 0.84 & 0.84 (0.02) \\
+ & Yes/no & \textbf{0.63} & 0.76 & \textbf{0.71} & 0.85 & 0.89 & 0.87 (0.57) \\
+GPT-6 Luna Decisions & List & 0.04 & 0.70 & 0.69 & 0.84 & 0.84 & 0.84 (0.04) \\
+ & Yes/no & 0.31 & 0.64 & 0.60 & 0.78 & 0.81 & 0.80 (0.18) \\
 \bottomrule
 \end{tabular}

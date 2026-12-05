@@ -286,8 +286,8 @@ def embolden(rows: Sequence[list[str]]) -> None:
 
 
 def paper_detail_table(found: dict[tuple[str, str], tuple[Groups, Groups]]) -> str:
-    """Return a LaTeX `tabular` of the cells of `detail_cells`, with a row for each dataset, model and form. The
-    highest and the lowest value of each form in the columns of DETAIL_BOLD are in bold."""
+    """Return a LaTeX `tabular` of the cells of `detail_cells`, with a block for each dataset and a row for each model
+    and form. The highest and the lowest value of each form in the columns of DETAIL_BOLD are in bold."""
     cells = {
         (key, form): detail_cells(flat(groups))
         for key, pairs in found.items()
@@ -295,14 +295,15 @@ def paper_detail_table(found: dict[tuple[str, str], tuple[Groups, Groups]]) -> s
     }
     for form, _ in FORMS:
         embolden([row for (_, own), row in cells.items() if own == form])
-    header = r"Model & Dataset & Setting & Threshold & Ranked & Exact among ranked & Precision & Recall & Best F1 \\"
-    lines = [r"\begin{tabular}{lllrrrrrr}", r"\toprule", header, r"\midrule"]
+    header = r"Model & Setting & Threshold & Ranked & Exact among ranked & Precision & Recall & Best F1 \\"
+    lines = [r"\begin{tabular}{llrrrrrr}", r"\toprule", header]
     for place, (dataset, model) in enumerate(found):
-        lines += [r"\midrule"] if place else []
+        if not place or dataset != list(found)[place - 1][0]:
+            lines += [r"\midrule", rf"\multicolumn{{8}}{{l}}{{\emph{{{dataset}}}}} \\"]
         for index, (form, _) in enumerate(FORMS):
             title = "" if index else MODEL_TITLES[model]
             row = " & ".join(cells[((dataset, model), form)])
-            lines.append(f"{title} & {dataset} & {form.capitalize()} & {row} \\\\")
+            lines.append(f"{title} & {form.capitalize()} & {row} \\\\")
     return "\n".join([*lines, r"\bottomrule", r"\end{tabular}"]) + "\n"
 
 

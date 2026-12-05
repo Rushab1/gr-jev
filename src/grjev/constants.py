@@ -756,7 +756,7 @@ ANNOTATOR_PAGE_SIZE = (13.0, (4.0, 2.4))
 ANNOTATOR_PAPER_SIZE = (6.3, (2.0, 1.2))
 # The size of the ChaosNLI gap chart, which has one row: the width and the height of the row.
 ANNOTATOR_GAP_PAGE_SIZE = (13.0, 4.0)
-ANNOTATOR_GAP_PAPER_SIZE = (6.3, 2.0)
+ANNOTATOR_GAP_PAPER_SIZE = (6.3, 1.75)
 # The run of each dataset whose lists the allocation table of the paper counts, by the label of its row in
 # paper_runs.json, with the names of the lists it counts. MetaTool counts the 10 placements of the "mixed"
 # experiment, so its cells are means over them. HotpotQA and ECtHR count every rotation of the "own" experiment,
@@ -851,7 +851,10 @@ THRESHOLD_PAPER_DETAIL_TABLE = "threshold_detail"
 # The width of the reliability diagram of the yes/no answers and the heights of its two rows, the diagram and its
 # distance from the diagonal, in inches: on a page of docs/, and across the two columns of the paper.
 RELIABILITY_PAGE_SIZE = (13.0, (4.0, 2.4))
-RELIABILITY_PAPER_SIZE = (6.3, (2.0, 1.2))
+RELIABILITY_PAPER_SIZE = (6.3, (1.75, 1.1))
+# The gaps of the constrained layout of a figure of the paper: the padding around each panel and the space between
+# panels, as fractions of the figure.
+PAPER_FIGURE_PADS = {"w_pad": 0.01, "h_pad": 0.01, "wspace": 0.03, "hspace": 0.02}
 # The resolution of every figure, in dots per inch: the pixels of a PNG and of any raster part of a PDF. Rushab asked
 # for 600 dpi on 2026-10-19.
 FIGURE_DPI = 600

@@ -13,7 +13,7 @@ import matplotlib
 from matplotlib.figure import Figure
 from matplotlib.ticker import PercentFormatter
 
-from grjev.bin_charts import bin_ticks, draw_shares, share_axis
+from grjev.bin_charts import bin_ticks, draw_shares, paper_layout, share_axis
 from grjev.constants import (
     FIGURE_DPI,
     MODEL_COLORS,
@@ -27,6 +27,8 @@ from grjev.constants import (
 )
 from grjev.distribution import YesBin, yes_bins
 from grjev.tables import read_spec, selected
+
+XLABEL = "Mean predicted probability of yes"
 
 
 def read_bins(yes_runs: dict[str, str]) -> dict[tuple[str, str], list[YesBin | None]]:
@@ -71,7 +73,9 @@ def chart(found: dict[tuple[str, str], list[YesBin | None]], path: Path, paper: 
     models = list(dict.fromkeys(model for _, model in found))
     width, heights = RELIABILITY_PAPER_SIZE if paper else RELIABILITY_PAGE_SIZE
     with matplotlib.rc_context({"font.size": 7 if paper else 10, "pdf.fonttype": 42}):
-        figure = Figure(figsize=(width, sum(heights) + (0.4 if paper else 0.6)))
+        figure = Figure(
+            figsize=(width, sum(heights) + (0.4 if paper else 0.6)), layout="constrained" if paper else None
+        )
         axes = figure.subplots(
             2, len(datasets), sharex=True, sharey="row", squeeze=False, gridspec_kw={"height_ratios": heights}
         )
@@ -91,11 +95,12 @@ def chart(found: dict[tuple[str, str], list[YesBin | None]], path: Path, paper: 
             axes[0][column].set_title(dataset)
             axes[0][column].set_ylim(0, 1.02)
             axes[0][column].yaxis.set_major_formatter(PercentFormatter(1.0))
-            axes[0][column].tick_params(labelbottom=True, labelleft=True)
+            axes[0][column].tick_params(labelbottom=not paper, labelleft=True)
             axes[1][column].tick_params(labelleft=True)
-            axes[0][column].set_xlabel("Mean predicted probability of yes")
             axes[1][column].axhline(0, color="grey", linestyle=":", linewidth=1)
-            axes[1][column].set_xlabel("Mean predicted probability of yes")
+            if not paper:
+                axes[0][column].set_xlabel(XLABEL)
+                axes[1][column].set_xlabel(XLABEL)
         axes[0][0].set_ylabel("Observed frequency")
         axes[1][0].set_ylabel("Observed frequency minus mean\npredicted probability (points)")
         for axis in axes.flat:
@@ -103,8 +108,7 @@ def chart(found: dict[tuple[str, str], list[YesBin | None]], path: Path, paper: 
             axis.set_xlim(0, 1)
             bin_ticks(axis, YES_BIN_EDGES)
         if paper:
-            figure.legend(*axes[0][0].get_legend_handles_labels(), loc="lower center", ncol=3, frameon=False)
-            figure.tight_layout(rect=(0, 0.08, 1, 1))
+            paper_layout(figure, axes[-1], XLABEL, *axes[0][0].get_legend_handles_labels())
         else:
             axes[0][0].legend(fontsize=8, loc="upper left")
             figure.tight_layout()
