@@ -187,7 +187,8 @@ def chart(
         for column, dataset in enumerate(datasets):
             sizes = [len(pairs[0]) for (own, _), pairs in found.items() if own == dataset]
             span = f"{min(sizes):,}" if min(sizes) == max(sizes) else f"{min(sizes):,} to {max(sizes):,}"
-            axes[0][column].set_title(f"{dataset} ({span} examples)")
+            # On one line, the titles of two panels of the paper touch.
+            axes[0][column].set_title(f"{dataset}\n{span} examples" if paper else f"{dataset} ({span} examples)")
         for row, name in enumerate(names):
             axes[row][0].set_ylabel(MEASURES[name][0])
         for axis in axes.flat:
