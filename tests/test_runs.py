@@ -651,14 +651,6 @@ def test_a_request_planned_twice_is_counted_once_in_the_test_file_that_plans_it_
     assert (counts["reliability"]["calls"], counts["reliability"]["new_calls"]) == (2, 1)
 
 
-def test_a_run_past_the_call_limit_does_not_start(fake: FakeJev, monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setattr(jev, "JEV_CALL_LIMIT", 2)
-    with pytest.raises(RuntimeError, match="limit of 2"):
-        run(*planned_examples())
-    assert fake.calls == []
-    assert jev.calls_saved() == 0
-
-
 def test_a_sample_is_seeded_and_keeps_the_order_given() -> None:
     examples = [example(number, ["tool_1"]) for number in range(10)]
     assert sampled(examples, None, seed=7) == examples

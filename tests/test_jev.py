@@ -113,7 +113,6 @@ def test_a_gateway_model_is_asked_at_the_gateway_with_its_key_and_saved_outside_
     jev.ask(jev.JevRequest(state="Find a flight.", model=D1_MODEL, questions={"tool": question}))
     assert fake.urls == [GATEWAY_URL] and fake.calls[0]["Authorization"] == f"Bearer {GATEWAY_KEY}"
     assert len(list((tmp_path / "gateway" / D1_MODEL).rglob("run-1.json"))) == 1
-    jev.check_call_limit(10**9, D1_MODEL)
 
 
 def test_a_list_that_laya_rejects_is_saved_as_rejected_and_not_asked_again(fake: FakeJev, tmp_path: Path) -> None:

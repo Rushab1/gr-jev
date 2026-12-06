@@ -21,7 +21,6 @@ from grjev.constants import (
     HTTP_TIMEOUT_SECONDS,
     JEV_BACKOFF_SECONDS,
     JEV_CACHE_DIR,
-    JEV_CALL_LIMIT,
     JEV_KEY_ENV,
     JEV_MAX_ATTEMPTS,
     JEV_MAX_OPTIONS,
@@ -157,15 +156,3 @@ def response_path(request: JevRequest, run: int = 1) -> Path:
 def calls_saved() -> int:
     """Return the number of saved Jev responses. Each call that returned an answer saved one."""
     return sum(1 for _ in JEV_CACHE_DIR.rglob("run-*.json"))
-
-
-def check_call_limit(new_calls: int, model: str = JEV_MODEL) -> None:
-    """Raise if this many new Jev calls would take the number of saved responses past the limit.
-
-    Calls to a gateway model do not count.
-    """
-    if model in GATEWAY_MODELS:
-        return
-    saved = calls_saved()
-    if saved + new_calls > JEV_CALL_LIMIT:
-        raise RuntimeError(f"{new_calls} new Jev calls and {saved} saved ones pass the limit of {JEV_CALL_LIMIT}")

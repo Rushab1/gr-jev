@@ -62,7 +62,6 @@ from grjev.jev import (
     NoulQuestion,
     RefusalAnswer,
     ask,
-    check_call_limit,
     response_path,
 )
 from grjev.placement import (
@@ -607,12 +606,8 @@ def row_of(config: RunConfig, item: Planned, responses: list[JevResponse | None]
 
 
 def run(config: RunConfig, planned: list[Planned]) -> list[Row]:
-    """Ask the model every planned request and return one row per example.
-
-    A run on Jev does not start past the call limit.
-    """
+    """Ask the model every planned request and return one row per example."""
     requests = [request for item in planned for request in item.requests]
-    check_call_limit(sum(count["new_calls"] for count in call_counts(config, planned).values()), config.model)
     responses: list[JevResponse | None] = []
     with ThreadPoolExecutor(JEV_WORKERS) as workers:
         for response in workers.map(lambda request: ask(request, config.run), requests):

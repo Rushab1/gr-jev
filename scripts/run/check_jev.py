@@ -1,9 +1,9 @@
-"""Check that the key in TYPESAFE_API_KEY works. Every run makes one new Jev call, counted towards JEV_CALL_LIMIT."""
+"""Check that the key in TYPESAFE_API_KEY works. Every run makes one new Jev call."""
 
 from dotenv import load_dotenv
 
 from grjev.constants import JEV_CACHE_DIR
-from grjev.jev import ChoiceQuestion, JevRequest, ask, check_call_limit, request_body
+from grjev.jev import ChoiceQuestion, JevRequest, ask, request_body
 from grjev.store import next_run
 
 
@@ -20,7 +20,6 @@ def main() -> None:
     )
     state = "Help! My payouts have been failing for 3 days."
     request = JevRequest(state=state, questions={"department": question})
-    check_call_limit(1)
     # A run number that is not saved yet, so the answer comes from the API and not from a saved file.
     response = ask(request, next_run(JEV_CACHE_DIR / request.model, request_body(request)))
     if response is None:

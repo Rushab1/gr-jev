@@ -13,7 +13,6 @@ from grjev.constants import (
     DOLLARS_PER_MILLION_INPUT_TOKENS,
     EXPERIMENT_TEST_FILES,
     GATEWAY_MODELS,
-    JEV_CALL_LIMIT,
     JEV_MODEL,
     PROCESSED_DIRS,
     RESULTS_MODEL_NAMES,
@@ -43,7 +42,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def print_calls(config: RunConfig, planned: list[Planned]) -> None:
-    """Print the examples, questions and calls of each test file, next to the saved Jev calls and the limit."""
+    """Print the examples, questions and calls of each test file, next to the saved Jev calls."""
     counts = call_counts(config, planned)
     total = {
         key: sum(count[key] for count in counts.values()) for key in ("examples", "questions", "calls", "new_calls")
@@ -53,7 +52,7 @@ def print_calls(config: RunConfig, planned: list[Planned]) -> None:
         print(
             f"{name:<16}{count['examples']:>10,}{count['questions']:>12,}{count['calls']:>11,}{count['new_calls']:>11,}"
         )
-    print(f"Saved Jev calls: {calls_saved():,}. Limit: {JEV_CALL_LIMIT:,}.")
+    print(f"Saved Jev calls: {calls_saved():,}.")
 
 
 def print_summary(config: RunConfig, rows: list[Row]) -> None:
