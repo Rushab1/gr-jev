@@ -13,7 +13,12 @@
 %   review                an anonymous submission, with line numbers and page numbers
 %   final                 the camera-ready version, with the author shown and without page numbers (the default)
 \documentclass[11pt]{article}
+% paper/review.tex defines \reviewversion and reads this file, for the anonymous submission.
+\ifdefined\reviewversion
+\usepackage[review]{acl}
+\else
 \usepackage[preprint]{acl}
+\fi
 
 \usepackage{times}
 \usepackage{latexsym}

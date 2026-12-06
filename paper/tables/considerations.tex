@@ -7,7 +7,7 @@ Consideration & Explanation
 
 \midrule
 Multiple valid alternatives can differ in relevance and need not get equal probability.
-& Section~1 states the first point. We do not treat an unequal split between two correct choices as an error by itself. In the Sharapova/Rubin example (Table~\ref{tab:example}), two multiple chocies are equally relevant and hence must get equal probailities, if decision model probabilities are to have a practical interpretation. Further, a threshold, finetuned or not, still needs a global value that can seaprate distractors from valid choices. If two choices are identical, they must receive equal probabilities.
+& Section~1 states the first point. We do not treat an unequal split between two correct choices as an error by itself. In the Sharapova/Rubin example (Table~\ref{tab:example}), the two correct choices are equally relevant. Equal probabilities for equally relevant choices are the criterion we use. Further, a threshold, finetuned or not, still needs a global value that can separate distractors from valid choices. Identical choices have the same content, and we expect equal probabilities for them.
 \\
 
 \addlinespace
@@ -22,7 +22,7 @@ A model that selects one choice can break a tie between identical copies by thei
 
 \addlinespace
 A yes/no question shows one HotpotQA passage without the others, even though the answer needs two passages.
-& An ECtHR article or a MetaTool tool can be judged without the others. Even on those datasets, the probabilities of ``yes'' are not calibratied(Table~\ref{tab:calibration}).
+& An ECtHR article or a MetaTool tool can be judged without the others. Even on those datasets, the probabilities of ``yes'' are not calibrated (Table~\ref{tab:calibration}).
 \\
 
 \addlinespace
