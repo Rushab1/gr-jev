@@ -2,7 +2,7 @@
 \label{app:runs}
 Each model receives 32,592 requests. They hold 218 million input tokens for Jev, 225 million for Liquid d1 and 197 million for GPT-6 Luna Decisions, as reported by each API. Lists of identical copies account for 5,139 requests. Yes/no questions account for 497 MetaTool requests, 1,000 HotpotQA requests, and 1,000 ECtHR requests. ChaosNLI lists account for 4,645 requests. HotpotQA lists in their cyclic permutations account for 7,423 requests. Table~\ref{tab:runs} gives the number of examples and lists of each kind. Each result uses one answer per request. The exception is the opening example, where Tables~\ref{tab:example}, \ref{tab:example-wordings} and~\ref{tab:example-wordings-yes} give means over three runs.
 
-A request holds the query of one example and the lists or the yes/no questions of that example. The choices of the lists of 18 HotpotQA examples hold more than 120,000 characters. We send these lists in two requests. Each list has its own instruction (Table~\ref{tab:instructions}). A yes/no question is followed by ``Tool:'', ``Passage:'' or ``Article:'' and the name and the description of one choice.
+A request holds the query of one example and the lists or the yes/no questions of that example. The choices of the lists of 18 HotpotQA examples hold more than 120,000 characters. We send these lists in two requests. Each list has its own instruction (Table~\ref{tab:instructions}). The removal run on HotpotQA also sends each full list with two other instructions, ``Choose every passage in the list that may support the answer to the question.'' and ``Choose every passage in the list that definitely supports the answer to the question.'' No result uses these 14,810 lists. The counts of Appendix~\ref{app:refusals} include them. A yes/no question is followed by ``Tool:'', ``Passage:'' or ``Article:'' and the name and the description of one choice.
 
 \begin{table}[H]
 \caption{The instruction of each list and the yes/no question of each dataset, as sent to the models.}
@@ -31,7 +31,7 @@ ChaosNLI, $\alpha$NLI & Choose the more plausible hypothesis of what happened be
 \end{table}
 
 \begin{table*}[t]
-\caption{The table shows the number of examples by dataset and list type. An example can be in more than one row. Parentheses give the number of lists or yes/no questions per model where it differs from the number of examples. GPT-6 Luna Decisions refused some of them (Appendix~\ref{app:refusals}).}
+\caption{The table shows the number of examples by dataset and list type. An example can be in more than one row. Parentheses give the number of lists or yes/no questions per model where it differs from the number of examples. The ECtHR lists with several correct choices are sent only in their 10 cyclic permutations and are counted in the first row. GPT-6 Luna Decisions refused some of them (Appendix~\ref{app:refusals}).}
 \label{tab:runs}
 \centering
 \small
