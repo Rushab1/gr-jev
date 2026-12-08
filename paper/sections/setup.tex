@@ -29,7 +29,7 @@ A uniform distribution over \(n\) choices assigns \(1/n\) to each choice. We rep
 % We also send each list in the released order once for each correct choice, with that choice removed (Appendix~\ref{app:tables}).
 
 \paragraph{Identical choices.}
-In our next experiment, we send five identical copies of one correct choice. The query and the instruction remain unchanged. While content is identical, each choice is tagged with a random id because APIs do not accept identical choices.
+In our next experiment, we send five identical copies of one correct choice. The query remains unchanged. The instruction remains unchanged on HotpotQA and ECtHR. The MetaTool lists of copies have their own instruction (Table~\ref{tab:instructions}). While content is identical, each choice is tagged with a random id because APIs do not accept identical choices.
 Identical copies are equally relevant to the query. A difference between their probabilities, if any, cannot come from their content. We send each list in its five cyclic permutations~\citep{zheng2024large,pezeshkpour2024large}.
 
 We build these lists for 3,292 MetaTool queries, a seeded sample of 1,000 HotpotQA questions and the 847 ECtHR cases with a violated article. We report the gap between the mean probability of the highest and the lowest copy, and the share of predictions at the first and the last position. Under position-invariance and uniformity, we would expect the mean probability of each copy to be 0.20, and the gap to be 0.00.
