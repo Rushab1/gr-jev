@@ -3,17 +3,17 @@
 Table~\ref{tab:example-passages} gives the question in the introduction and the first sentence of each of the 10 passages. Rubin's and Sharapova's passages give the birth dates needed to determine which player is older.
 
 \begin{table}[!t]
-\caption{The opening HotpotQA question, the instruction to choose every passage that supports the answer, and the 10 passage titles and texts in the order sent.}
+\caption{The table shows the opening HotpotQA question, the instruction to choose every passage that supports the answer, and the titles and first sentences of the 10 passages in the order sent.}
 \label{tab:example-passages}
 \centering
 \small
 \input{tables/sharapova_rubin}
 \end{table}
 
-We send the same question and passages with three Choice instructions. They are ``Choose every passage in the list that supports the answer to the question'' (\emph{Supports}), ``Choose every passage in the list that is needed to answer the question'' (\emph{Needed}), and ``Choose every passage in the list that has information that answers part of the question'' (\emph{Part of the question}). We pair them with the yes/no questions ``Does this passage support the answer to the question?'', ``Is this passage needed to answer the question?'' and ``Does this passage have information that answers part of the question?''. Each yes/no question is followed by ``Passage:'' and the title and text of one passage.
+We send the same question and passages with three instructions, the HotpotQA instruction of Section~\ref{sec:setup} and two others. They are ``Choose every passage in the list that supports the answer to the question'' (\emph{Supports}), ``Choose every passage in the list that is needed to answer the question'' (\emph{Needed}), and ``Choose every passage in the list that has information that answers part of the question'' (\emph{Part of the question}). We pair each instruction with a yes/no question, which we ask about each of the 10 passages. The yes/no questions are ``Does this passage support the answer to the question?'', ``Is this passage needed to answer the question?'' and ``Does this passage have information that answers part of the question?''. Each yes/no question is followed by ``Passage:'' and the title and text of one passage.
 
 \begin{table}[H]
-\caption{Mean model probability over three runs of the same request. \emph{Distractor} is the highest probability among the other eight passages. Luna is GPT-6 Luna Decisions.}
+\caption{For the opening HotpotQA question, the table shows the mean probability that each model gives Rubin's and Sharapova's passages under each of the three instructions, over three runs of the same request. \emph{Distractor} is the highest probability among the other eight passages. Luna is GPT-6 Luna Decisions.}
 \label{tab:example-wordings}
 \centering
 \resizebox{\linewidth}{!}{%
@@ -21,19 +21,19 @@ We send the same question and passages with three Choice instructions. They are 
 \end{table}
 
 \begin{table}[H]
-\caption{Mean probability of yes over three runs of the same request, with \emph{Distractor} as in Table~\ref{tab:example-wordings}.}
+\caption{For the opening HotpotQA question, the table shows the mean probability of yes that each model gives Rubin's and Sharapova's passages for the yes/no question of each instruction, over three runs of the same request. \emph{Distractor} is defined as in Table~\ref{tab:example-wordings}.}
 \label{tab:example-wordings-yes}
 \centering
 \resizebox{\linewidth}{!}{%
 \input{tables/example_wordings_yes}}
 \end{table}
 
-Under each Choice instruction, every model assigns Rubin's passage a probability of at least 0.77. The probability assigned to Sharapova's passage is at most 0.23 (Table~\ref{tab:example-wordings}). The probability of yes for Sharapova's passage is 0.00 to 0.14 under Supports and 0.52 to 0.96 under Part of the question (Table~\ref{tab:example-wordings-yes}). The three instructions differ in meaning. This comparison does not separate the effect of wording from the effect of meaning.
+Under each of the three instructions, every model assigns Rubin's passage a probability of at least 0.77. The probability assigned to Sharapova's passage is at most 0.23 (Table~\ref{tab:example-wordings}). The probability of yes for Sharapova's passage is 0.00 to 0.14 under Supports and 0.52 to 0.96 under Part of the question (Table~\ref{tab:example-wordings-yes}). The three instructions differ in meaning. This comparison does not separate the effect of wording from the effect of meaning.
 
-Table~\ref{tab:example-invented-passages} gives the same list with invented names, tournaments, dates and locations. We send it with the Supports instruction and ask which player is older and which is younger. John is older than Jane. For the question about the older player, Jev and Liquid d1 favor John's passage and GPT-6 Luna Decisions favors Jane's. For the question about the younger player, all three models favor Jane's passage (Table~\ref{tab:example-invented}).
+Table~\ref{tab:example-invented-passages} gives the same list with invented names, tournaments, dates and locations. We send the list with the Supports instruction for each of two questions, one asking which player is older and one asking which is younger. John is older than Jane. For the question about the older player, Jev and Liquid d1 give John's passage 0.91 and 0.94. GPT-6 Luna Decisions gives John's passage 0.06 and Jane's passage 0.79. For the question about the younger player, the three models give Jane's passage 0.85 to 0.98 (Table~\ref{tab:example-invented}).
 
 \begin{table}[H]
-\caption{The questions and passages with invented names. John stands for Chanda Rubin and Jane for Maria Sharapova, and the passages are in the order of Table~\ref{tab:example-passages}.}
+\caption{The table shows the questions and the passages with invented names, tournaments, dates and locations. John stands for Chanda Rubin and Jane for Maria Sharapova. The passages are in the order of Table~\ref{tab:example-passages}.}
 \label{tab:example-invented-passages}
 \centering
 \small
@@ -41,7 +41,7 @@ Table~\ref{tab:example-invented-passages} gives the same list with invented name
 \end{table}
 
 \begin{table}[H]
-\caption{Model probability of John's and Jane's passages. Luna is GPT-6 Luna Decisions.}
+\caption{The table shows the probability that each model gives John's and Jane's passages for each of the two questions, in one run of each request. Luna is GPT-6 Luna Decisions.}
 \label{tab:example-invented}
 \centering
 \small

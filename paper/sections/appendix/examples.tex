@@ -1,10 +1,10 @@
 \section{One example from each dataset}
 \label{app:examples}
 % Written by scripts/paper/paper_examples.py from the runs in EXAMPLE_TABLE_ROWS in constants.py.
-Table~\ref{tab:examples} gives the first example by identifier from each dataset and test file.
+Table~\ref{tab:examples} gives one example from each of the three MetaTool subsets with a correct tool, from HotpotQA, from ECtHR and from each of the three ChaosNLI subsets. Each is the first example of its dataset or subset by identifier.
 
 \begin{footnotesize}
-\captionof{table}{The choices of one example of each dataset and test file, in the order they were sent, with the probability each model gives them. A star marks a correct choice. For ChaosNLI it marks the label with the most votes. Luna is GPT-6 Luna Decisions and d1 is Liquid d1. \emph{Annotators} is the share of the 100 ChaosNLI annotators who chose the label. A query or a choice longer than its limit is cut and followed by an ellipsis.}
+\captionof{table}{For one example of each dataset or subset, the table shows the query and the names of the choices in the order sent, with the probability each model gives each choice. A star marks a correct choice. For ChaosNLI it marks the label with the most votes. Luna is GPT-6 Luna Decisions and d1 is Liquid d1. \emph{Annotators} is the share of the 100 ChaosNLI annotators who chose the label. In the two MetaTool examples with one correct tool, we add the choice ``None'' after the tools (Appendix~\ref{app:position}). A query longer than 420 characters or a choice longer than 170 characters is cut and followed by an ellipsis.}
 \label{tab:examples}
 \input{tables/examples}
 \end{footnotesize}

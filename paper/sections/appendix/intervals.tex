@@ -1,10 +1,10 @@
 \section{Confidence intervals}
 \label{app:intervals}
 % The table is written by scripts/paper/paper_intervals.py.
-We compute 95\% bootstrap intervals using 2,000 resamples of the examples. A resample keeps every answer to an example together. We select the threshold with the highest exact set accuracy across all examples. We use that threshold to compute exact set accuracy in every resample.
+We compute 95\% bootstrap intervals using 2,000 resamples of the examples (Table~\ref{tab:intervals}). A resample keeps every answer to an example together. For each model and dataset, we select the threshold with the highest exact set accuracy across all examples. We use that threshold to compute exact set accuracy in every resample. The 95\% interval of \emph{Gap} is at most 8 percentage points wide for each model and dataset (Table~\ref{tab:intervals}).
 
 \begin{table}[H]
-\caption{The figures of Tables~\ref{tab:allocation}, \ref{tab:copies} and~\ref{tab:thresholds} with their 95\% intervals. \emph{Gap} and \emph{Gap of the copies} are in percentage points, and \emph{Ranked} and \emph{Below $1/n$} in percent. \emph{Below $1/n$, all lists} is the share of all lists with a correct choice below $1/n$, in percent.}
+\caption{The table gives the values of Tables~\ref{tab:allocation}, \ref{tab:copies} and~\ref{tab:thresholds} with their 95\% bootstrap intervals in brackets. \emph{Gap} and \emph{Gap of the copies} are in percentage points, and \emph{Ranked} and \emph{Below $1/n$} in percent. \emph{Below $1/n$, all lists} is the share of all lists with a correct choice below $1/n$, in percent. \emph{Exact set, list} and \emph{Exact set, yes/no} are the exact set accuracies of the \emph{List} and \emph{Yes/no} columns of Table~\ref{tab:thresholds}.}
 \label{tab:intervals}
 \centering
 \small

@@ -1,16 +1,18 @@
 \section{Removal of the highest correct choice}
 \label{app:tables}
-For each list with two or more correct choices, we also send the list without each of its correct choices. We send these lists in the released order. We use the list without the correct choice with the highest probability. We report the probability of the correct choice with the second-highest probability, before and after the removal. The \emph{Renorm.} value assumes that the remaining choices keep their probability ratios. We calculate it by dividing the probability of the second-highest correct choice in the full list by one minus the probability of the removed choice.
+For each list with two or more correct choices, we also send the list without each of its correct choices. We send these lists in the released order. We use the list without the correct choice that has the highest probability in the full list. We report the probability of the correct choice with the second-highest probability in the full list, before and after the removal. Its mean is 0.11 to 0.19 in the full list and 0.53 to 0.71 after the removal (Table~\ref{tab:removal}).
+
+The \emph{Renorm.} value of Table~\ref{tab:removal-renormalised} assumes that the remaining choices keep their probability ratios. We calculate it by dividing the probability of the second-highest correct choice in the full list by one minus the probability of the removed choice. We calculate it on the examples in which the full list gives a total probability of 0.1 or more to the choices other than the removed one. Across models and datasets, these are 46\% to 79\% of the examples of Table~\ref{tab:removal}. Jev and GPT-6 Luna Decisions return probabilities with two decimals. A total below 0.1 is a divisor of fewer than 10 rounding steps of 0.01. On these examples, the mean of \emph{Renorm.} differs from the mean probability after the removal (\emph{After$^*$}) by 0.01 to 0.13.
 
 \begin{table}[H]
-\caption{Mean probability of the second correct choice in the full list (\emph{Before}) and after the removal (\emph{After}).}
+\caption{The table gives the mean probability of the second-highest correct choice of the full list, on the examples with two or more correct choices. \emph{Before} is the mean in the full list. \emph{After} is the mean in the list without the highest correct choice.}
 \label{tab:removal}
 \centering
 \resizebox{\linewidth}{!}{\input{tables/removal}}
 \end{table}
 
 \begin{table}[H]
-\caption{Mean probability of the second correct choice after renormalisation (\emph{Renorm.}) and after the removal (\emph{After$^*$}), on the examples in which the choices other than the removed one hold 0.1 or more.}
+\caption{The table gives the mean probability of the second-highest correct choice of the full list after renormalization (\emph{Renorm.}) and after the removal (\emph{After$^*$}). Both columns use the examples in which the full list gives a total probability of 0.1 or more to the choices other than the removed one.}
 \label{tab:removal-renormalised}
 \centering
 \resizebox{\linewidth}{!}{\input{tables/removal_renormalised}}
@@ -20,6 +22,6 @@ For each list with two or more correct choices, we also send the list without ea
 \begin{figure*}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/reliability}
-\caption{Reliability diagram of the yes/no questions on examples with two or more correct choices, in bins of width 0.1. Each point is at the mean probability of yes of its bin. The top row gives the observed frequency of correct choices, and the bottom row the observed frequency minus the mean probability, in percentage points. The bars give the share of the answers in each bin, on a log scale.}
+\caption{The reliability diagram of the yes/no questions on examples with two or more correct choices uses bins of width 0.1. Each point is at the mean probability of yes of its bin. The top row gives the observed frequency of correct choices. The bottom row gives the observed frequency minus the mean probability, in percentage points. The bars give the share of the answers in each bin, on a log scale.}
 \label{fig:reliability}
 \end{figure*}

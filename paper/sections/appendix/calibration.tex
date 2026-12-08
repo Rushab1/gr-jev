@@ -1,9 +1,9 @@
 \section{Calibration}
 \label{app:calibration}
-On lists with one correct choice, the ECE of the confidence is higher on MetaTool than on ECtHR for each model (Table~\ref{tab:calibration-one}). Without the bin from 0 to 0.1, the ECE of the yes/no questions is 8 to 18 percentage points (Table~\ref{tab:calibration}).
+On lists with one correct choice, the ECE of the confidence is higher on MetaTool than on ECtHR for each model (Table~\ref{tab:calibration-one}). Without the bin from 0 to 0.1, the ECE of the yes/no questions is 8 to 18 percentage points (Table~\ref{tab:calibration}, Figure~\ref{fig:reliability}). Against the annotators' vote shares, the ECE on ChaosNLI is highest on MNLI for each model, at 18 to 22 percentage points (Table~\ref{tab:calibration-annotators}).
 
 \begin{table}[H]
-\caption{ECE in percentage points of the confidence on lists with one correct choice.}
+\caption{The table gives the ECE in percentage points of the confidence on lists with one correct choice, over ten bins of width 0.1.}
 \label{tab:calibration-one}
 \centering
 \footnotesize
@@ -11,7 +11,7 @@ On lists with one correct choice, the ECE of the confidence is higher on MetaToo
 \end{table}
 
 \begin{table}[H]
-\caption{ECE in percentage points of the probability of yes on the yes/no questions, over all bins (\emph{All bins}) and without the bin from 0 to 0.1 (\emph{From 0.1}).}
+\caption{The table gives the ECE in percentage points of the probability of yes on the yes/no questions of the examples with two or more correct choices. The ECE is computed over all bins (\emph{All bins}) and without the bin from 0 to 0.1 (\emph{From 0.1}).}
 \label{tab:calibration}
 \centering
 \resizebox{\linewidth}{!}{\input{tables/calibration}}
@@ -19,7 +19,7 @@ On lists with one correct choice, the ECE of the confidence is higher on MetaToo
 
 % Written by scripts/paper/paper_annotators.py from the bins of src/grjev/annotators.py.
 \begin{table}[H]
-\caption{ECE in percentage points of the probabilities on ChaosNLI against the shares of the 100 annotators, over bins of width 0.1 of the probability of a label.}
+\caption{The table gives the ECE in percentage points between the model probabilities on ChaosNLI and the vote shares of the 100 annotators. We place each label in one of ten bins of width 0.1 by its model probability.}
 \label{tab:calibration-annotators}
 \centering
 \footnotesize

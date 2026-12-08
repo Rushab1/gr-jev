@@ -1,9 +1,9 @@
 \section{Position of the correct tool}
 \label{app:position}
-For 2,795 MetaTool queries with one correct tool in the \texttt{similar\_tools} and \texttt{scenario} test files, we place the correct tool first or last among 5, 10, or 15 tools. We add the choice ``None'' after the tools. The other tools keep their order. For 2 of the 2,795 queries, GPT-6 Luna Decisions refuses every list.
+For 2,795 MetaTool queries with one correct tool in the \texttt{similar\_tools} and \texttt{scenario} test files, we send the tool list with the correct tool first and with the correct tool last. A tool list holds 10 tools for 2,395 queries, 15 tools for 300 queries and 5 tools for 100 queries. We add the choice ``None'' after the tools. We shuffle the other tools once per query with a fixed seed. They have the same order in both lists. For 2 of the 2,795 queries, GPT-6 Luna Decisions refuses every list. The accuracy of Jev and Liquid d1 is 2 and 4 percentage points higher with the correct tool last than with the correct tool first (Table~\ref{tab:position}). The accuracy of GPT-6 Luna Decisions is 13 percentage points lower.
 
 \begin{table}[H]
-\caption{Accuracy with the correct tool first and last, and the change in percentage points.}
+\caption{The table gives the accuracy on MetaTool queries with one correct tool, with the correct tool first (\emph{First}) and last (\emph{Last}) among the tools. \emph{Change} is \emph{Last} minus \emph{First} in percentage points, calculated before rounding.}
 \label{tab:position}
 \centering
 \small

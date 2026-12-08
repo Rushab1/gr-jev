@@ -6,15 +6,17 @@
 \setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
 \setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
 \captionsetup{skip=4pt}
+% Two wide floats may share the top of a page.
+\renewcommand{\dbltopfraction}{0.9}
 \input{sections/appendix/example}
-\input{sections/appendix/tables}
-\input{sections/appendix/permutations}
-\input{sections/appendix/lists}
-\input{sections/appendix/calibration}
-\input{sections/appendix/position}
 \input{sections/appendix/runs}
-\input{sections/appendix/examples}
+\input{sections/appendix/permutations}
 \input{sections/appendix/thresholds}
+\input{sections/appendix/tables}
+\input{sections/appendix/position}
+\input{sections/appendix/calibration}
+\input{sections/appendix/lists}
+\input{sections/appendix/examples}
 \input{sections/appendix/refusals}
 % The last two sections are mostly wide tables. One column keeps each table under its heading.
 \onecolumn
