@@ -56,7 +56,7 @@ where $p$ is the annotator distribution, $q$ is the model probability distributi
 For each example, we identify the two labels with the most votes. The annotator gap is the difference between their vote shares. The model gap is the absolute difference between the model probabilities assigned to those same labels. We group examples into ten equal-width bins by annotator gap and compare the mean model gap with the mean annotator gap in each bin.
 
 
-\paragraph{Other experiments}
+\paragraph{Other experiments.}
 We conduct three additional analyses. First, we apply the threshold analysis to the probabilities of ``yes'' from the separate yes/no questions (Table~\ref{tab:thresholds}, Appendix~\ref{app:thresholds}). For lists with multiple correct choices, we compare the probability of the second-highest correct choice after removing the highest-probability correct choice with its probability from the full list, renormalized over the remaining choices (Appendix~\ref{app:tables}). Finally, we measure position bias by placing the correct tool first or last in the lists of 2,795 MetaTool queries with one correct tool (Appendix~\ref{app:position}).
 
 We report 95\% bootstrap intervals over 2,000 resamples. A resample keeps every answer to an example together, including the answers to its cyclic permutations.
