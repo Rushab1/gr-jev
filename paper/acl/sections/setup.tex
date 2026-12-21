@@ -18,7 +18,7 @@ We chose four datasets from different domains. MetaTool~\citep{huang2024metatool
 ChaosNLI~\citep{nie2020chaosnli} collected labels from 100 annotators for 4,645 examples. These examples are collected from three underlying datasets, 1,514 SNLI~\citep{bowman2015large}, 1,599 MNLI~\citep{williams2018broad}, and 1,532 $\alpha$NLI~\citep{bhagavatula2020abductive}. SNLI and MNLI examples give a premise and a hypothesis, and the model must select a single answer among  \textit{entailment}, \textit{neutral}, and \textit{contradiction}. An $\alpha$NLI example states two observations, and the model must select one of two hypotheses about what happened between the observations.
 
 \paragraph{Probability allocation when multiple choices are valid.}
-We use an instruction specific to each dataset. For HotpotQA, it is ``Choose every passage in the list that supports the answer to the question.''
+We use an instruction specific to each dataset. For HotpotQA, it is ``Choose every passage in the list that supports the answer to the question.'' We test other instructions on one HotpotQA example (Appendix~\ref{app:example}).
 
 We send the query and candidate lists permuted in 10 different orders (with some exceptions) as detailed in Appendix~\ref{app:permutations}. For each answer, the gap is the highest minus the lowest probability given to any of the correct choices.
 
