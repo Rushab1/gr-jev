@@ -11,6 +11,8 @@
 %   preprint    the version with the author shown and without mentions of TMLR
 %   accepted    the camera-ready version
 \documentclass[10pt]{article}
+% The anonymous text of sections/availability.tex, without the link to the code.
+\def\reviewversion{}
 \usepackage{tmlr}
 
 \usepackage[utf8]{inputenc}
@@ -19,6 +21,8 @@
 \usepackage[hypertexnames=false]{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{capt-of}
 \usepackage{placeins}
 \usepackage{float}
 \usepackage{amsfonts}
@@ -40,13 +44,13 @@
 \usepackage{adjustbox}
 \usepackage{etoolbox}
 \renewcommand{\resizebox}[3]{\adjustbox{max width=#1}{#3}}
-\AtBeginEnvironment{table}{\small\let\footnotesize\small\let\scriptsize\small}
-\AtBeginEnvironment{table*}{\small\let\footnotesize\small\let\scriptsize\small\setlength{\tabcolsep}{4pt}}
+% The TMLR template asks for one line of space between a table title and its table.
+\AtBeginEnvironment{table}{\setlength{\abovecaptionskip}{0pt}\setlength{\belowcaptionskip}{10pt}\small\let\footnotesize\small\let\scriptsize\small}
+\AtBeginEnvironment{table*}{\setlength{\abovecaptionskip}{0pt}\setlength{\belowcaptionskip}{10pt}\small\let\footnotesize\small\let\scriptsize\small\setlength{\tabcolsep}{4pt}}
 
-\title{When Multiple Choices Are Correct:\\Asymmetric Probability Allocation in Decision Models}
+\title{When Multiple Choices Are Correct:\\Asymmetric Probability Allocation in Jev and Other Decision Models}
 
-\author{\name Rushab Munot \\
-      \addr Independent Researcher}
+\author{Anonymous authors}
 
 \def\month{MM}
 \def\year{YYYY}
@@ -62,6 +66,8 @@
 
 \input{sections/introduction}
 
+\input{sections/related}
+
 \input{sections/setup}
 
 \input{sections/results}
@@ -76,8 +82,8 @@
 % ---------------------------------------------------------------------------------------------------------------------
 \appendix
 
-\input{sections/appendix}
-
 \input{sections/availability}
+
+\input{sections/appendix}
 
 \end{document}

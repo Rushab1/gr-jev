@@ -39,6 +39,12 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+% The ACL format puts table captions below the table. The arXiv version keeps them above.
+\ifdefined\reviewversion
+\def\captionsbelow{}
+\floatstyle{plain}
+\restylefloat{table}
+\fi
 
 
 % ---------------------------------------------------------------------------------------------------------------------

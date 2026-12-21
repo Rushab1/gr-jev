@@ -4,19 +4,21 @@ For each list with two or more correct choices, we also send the list without ea
 
 The \emph{Renorm.} value of Table~\ref{tab:removal-renormalised} assumes that the remaining choices keep their probability ratios. We calculate it by dividing the probability of the second-highest correct choice in the full list by one minus the probability of the removed choice. We calculate it on the examples in which the full list gives a total probability of 0.1 or more to the choices other than the removed one. Across models and datasets, these are 46\% to 79\% of the examples of Table~\ref{tab:removal}. Jev and GPT-6 Luna Decisions return probabilities with two decimals. A total below 0.1 is a divisor of fewer than 10 rounding steps of 0.01. On these examples, the mean of \emph{Renorm.} differs from the mean probability after the removal (\emph{After$^*$}) by 0.01 to 0.13.
 
-\begin{table}[H]
+\begin{table*}[t]
 \caption{The table gives the mean probability of the second-highest correct choice of the full list, on the examples with two or more correct choices. \emph{Before} is the mean in the full list. \emph{After} is the mean in the list without the highest correct choice.}
 \label{tab:removal}
 \centering
-\resizebox{\linewidth}{!}{\input{tables/removal}}
-\end{table}
+\small
+\input{tables/removal}
+\end{table*}
 
-\begin{table}[H]
+\begin{table*}[t]
 \caption{The table gives the mean probability of the second-highest correct choice of the full list after renormalization (\emph{Renorm.}) and after the removal (\emph{After$^*$}). Both columns use the examples in which the full list gives a total probability of 0.1 or more to the choices other than the removed one.}
 \label{tab:removal-renormalised}
 \centering
-\resizebox{\linewidth}{!}{\input{tables/removal_renormalised}}
-\end{table}
+\small
+\input{tables/removal_renormalised}
+\end{table*}
 
 % Figure~\ref{fig:reliability} belongs to Appendix~\ref{app:calibration}. It is set here to print on the page of that appendix.
 \begin{figure*}[t]
