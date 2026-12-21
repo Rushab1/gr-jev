@@ -2,7 +2,7 @@
 % hotpotqa/validation/5a7bbcd65542997c3ec97268: the means of runs 1 to 3 of the requests sharapova_rubin (list `full`)
 % and sharapova_rubin_yes_no, sent with scripts/run/written_request.py on 2026-10-12, rounded to two decimals. The
 % tabular goes under tables/sharapova_rubin_short.tex and has its width.
-\setlength{\tabcolsep}{0pt}
+\ifdefined\tmlrversion\else\setlength{\tabcolsep}{0pt}\fi
 \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrrrr@{}}
  & \multicolumn{3}{c}{10 passage list} & \multicolumn{3}{c}{Yes/no} \\
 \cmidrule{2-4} \cmidrule{5-7}

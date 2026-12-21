@@ -1,7 +1,9 @@
+% In the TMLR version the table fills most of a page, so the heading starts that page.
+\ifdefined\tmlrversion\clearpage\fi
 \section{Common considerations}
 \label{app:considerations}
 
-\begin{table*}[t]
+\ifdefined\tmlrversion\begin{table*}[!ht]\else\begin{table*}[t]\fi
 \caption{The table lists considerations about the design of the study and our explanation of each.}
 \label{tab:considerations}
 \centering

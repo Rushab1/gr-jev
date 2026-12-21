@@ -1,9 +1,9 @@
-\setlength{\tabcolsep}{3pt}
-\renewcommand{\arraystretch}{0.95}
+\ifdefined\tmlrversion\else\setlength{\tabcolsep}{3pt}\fi
+\ifdefined\tmlrversion\else\renewcommand{\arraystretch}{0.95}\fi
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{MetaTool, one correct tool among tools with similar descriptions}\\How can I make this experience as immersive as possible?}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-18pt}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-6\tabcolsep}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Jev & d1 & Luna \\
 \midrule
 timeport$^\star$ & 0.03 & 0.04 & 0.06 \\
@@ -23,7 +23,7 @@ None & 0.66 & 0.58 & 0.53 \\
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{MetaTool, one correct tool among the tools of a scenario}\\Yes, I can definitely assist you with that. Could you please specify whether you prefer a step-by-step explanation or would you like me to provide you with a sample code snippet as well?}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-18pt}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-6\tabcolsep}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Jev & d1 & Luna \\
 \midrule
 RepoTool$^\star$ & 0.02 & 0.01 & 0.00 \\
@@ -43,7 +43,7 @@ None & 0.98 & 0.99 & 1.00 \\
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{MetaTool, two correct tools}\\I want to know the latest news about Tesla and how it has impacted the stock market.}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-18pt}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-6\tabcolsep}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Jev & d1 & Luna \\
 \midrule
 Agones & 0.00 & 0.00 & 0.01 \\
@@ -62,7 +62,7 @@ speechki\_\allowbreak tts\_\allowbreak plugin & 0.00 & 0.00 & 0.00 \\
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{HotpotQA, two passages support the answer}\\Which group of people in West Africa with significant populations in Ghana, Ivory Coast, Liberia and Sierra Leone use the Ida?}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-18pt}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-6\tabcolsep}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Jev & d1 & Luna \\
 \midrule
 Plukenetia conophora & 0.00 & 0.00 & 0.03 \\
@@ -81,7 +81,7 @@ Saro (Nigeria) & 0.00 & 0.00 & 0.01 \\
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{ECtHR, the articles a case violates}\\5. The applicant is a journalist for DN.no, a Norwegian Internet-based version of the newspaper Dagens Næringsliv (``DN''), published by the company DN Nye Medier AS. 6. On 23 June 2010 Mr X was indicted for market manipulation and insider trading under the 1997 Act on the Trade of Financial Assets (verdipapirhandelloven). He was accused of having requested Mr Y, an attorney, to draft a letter concerning the\ldots}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-18pt}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.73\linewidth-6\tabcolsep}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Jev & d1 & Luna \\
 \midrule
 Article 2 & 0.00 & 0.00 & 0.00 \\
@@ -100,7 +100,7 @@ Article 1 of Protocol 1 & 0.00 & 0.00 & 0.00 \\
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{ChaosNLI SNLI, the votes of 100 annotators}\\Premise: A group of men work on some streetcar rails. Hypothesis: The group of men are fixing the rails.}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-24pt}>{\raggedleft\arraybackslash}p{0.19\linewidth}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-8\tabcolsep}>{\raggedleft\arraybackslash}p{0.19\linewidth}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Annotators & Jev & d1 & Luna \\
 \midrule
 entailment$^\star$ & 0.64 & 0.02 & 0.06 & 0.01 \\
@@ -112,7 +112,7 @@ contradiction & 0.00 & 0.00 & 0.00 & 0.00 \\
 \par\smallskip
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{ChaosNLI MNLI, the votes of 100 annotators}\\Premise: No one would ever think of sentiment in connection with you. Hypothesis: No one would think of that because it's not who you are.}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-24pt}>{\raggedleft\arraybackslash}p{0.19\linewidth}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-8\tabcolsep}>{\raggedleft\arraybackslash}p{0.19\linewidth}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Annotators & Jev & d1 & Luna \\
 \midrule
 entailment$^\star$ & 0.51 & 0.15 & 0.05 & 0.54 \\
@@ -125,7 +125,7 @@ contradiction & 0.03 & 0.00 & 0.01 & 0.05 \\
 \ifdefined\captionsbelow\newpage\fi
 \noindent\begin{minipage}{\linewidth}
 \colorbox{black!6}{\parbox{\dimexpr\linewidth-2\fboxsep}{\textbf{ChaosNLI $\alpha$NLI, the votes of 100 annotators}\\Observation 1: Kelly and her friends went to a new ice cream shop. Observation 2: Kelly was glad she tried new flavors.}}\par\nointerlineskip
-\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-24pt}>{\raggedleft\arraybackslash}p{0.19\linewidth}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
+\noindent\begin{tabular}{@{}>{\raggedright\arraybackslash}p{\dimexpr0.54\linewidth-8\tabcolsep}>{\raggedleft\arraybackslash}p{0.19\linewidth}*{3}{>{\raggedleft\arraybackslash}p{0.09\linewidth}}@{}}
 Choice & Annotators & Jev & d1 & Luna \\
 \midrule
 Kelly's friends convinced her to stay with her usual flavor. & 0.02 & 0.00 & 0.00 & 0.00 \\
