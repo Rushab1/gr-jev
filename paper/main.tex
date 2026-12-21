@@ -73,7 +73,11 @@
 \maketitle
 
 \begin{abstract}
+\ifdefined\reviewversion
+\input{sections/abstract_acl}
+\else
 \input{sections/abstract}
+\fi
 \end{abstract}
 
 \input{sections/introduction}
