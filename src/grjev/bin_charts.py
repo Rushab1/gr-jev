@@ -5,8 +5,12 @@ Each chart draws one line per model over the bins, with a bar per bin behind it 
 
 from collections.abc import Sequence
 
+from matplotlib.artist import Artist
 from matplotlib.axes import Axes
+from matplotlib.figure import Figure
 from matplotlib.ticker import NullLocator
+
+from grjev.constants import PAPER_FIGURE_PADS
 
 
 def share_axis(axis: Axes, edges: Sequence[float], ticked: bool, labelled: bool) -> Axes:
@@ -34,6 +38,15 @@ def draw_shares(
     width = (spans[0][1] - spans[0][0]) / place[1]
     lefts = [low + place[0] * width for low, _ in spans]
     axis.bar(lefts, [count / total for count in counts], width, align="edge", color=colour, alpha=0.25, linewidth=0)
+
+
+def paper_layout(
+    figure: Figure, bottom: Sequence[Axes], xlabel: str, handles: Sequence[Artist], labels: Sequence[str]
+) -> None:
+    """Label the x axis once under the middle panel of the bottom row, put the legend under it and pack the panels."""
+    bottom[len(bottom) // 2].set_xlabel(xlabel)
+    figure.legend(handles, labels, loc="outside lower center", ncol=len(labels), frameon=False)
+    figure.get_layout_engine().set(**PAPER_FIGURE_PADS)  # type: ignore[union-attr]
 
 
 def bin_ticks(axis: Axes, edges: Sequence[float]) -> None:

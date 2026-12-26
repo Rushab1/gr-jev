@@ -21,34 +21,6 @@ JEV_RETRY_STATUSES = (429, 503, 529)
 JEV_MAX_ATTEMPTS = 5
 JEV_BACKOFF_SECONDS = 2.0
 JEV_CACHE_DIR = DATA_DIR / "cache" / "jev"
-# Rushab's limit on the number of Jev calls. A run that would pass it does not start. Raise it only on his instruction.
-# Raised from 100 to 360 on 2026-10-05 for the first subset, to 651 on 2026-10-06 for the 300 calls of the wording
-# subset on StableToolBench, to 710 the same day for the 59 calls of the growth subset of 50 queries, and to 760 the
-# same day for the 50 calls of the reworded subset of the same 50 queries. Raised to 1,110 on 2026-10-06 for a second
-# run of the 300 requests of the wording subset and for 50 calls of the reworded subset with only the rewordings listed.
-# Raised to 1,160 on 2026-10-07 for 50 calls of the reworded subset with the rewordings in a seeded order, and to
-# 1,210 the same day for the 50 calls of the rotated subset. Raised to 1,510 on 2026-10-07 for MetaTool: a second run of
-# the 250 requests of the position subset, and the 50 calls of the rotated subset. Raised to 1,511 the same day for one
-# request that lists one API five times, and to 1,512 for a second such request. Raised to 1,612 the same day for the
-# copied subsets of MetaTool and StableToolBench, 50 calls each, and to 1,662 for the 50 calls of the absent subset of
-# MetaTool, to 1,712 for the 50 calls of its absent_random subset, and to 1,762 for the 50 calls of its unrelated
-# subset. Raised to 1,962 on 2026-10-08 for four subsets of MMLU with 50 calls each: own, copied, unrelated and
-# absent_random. Raised to 2,012 the same day for the 50 calls of the absent subset of MMLU. Raised to 5,000 on
-# 2026-10-09 on Rushab's instruction ("increase jev limit to 5k"), when single HotpotQA questions needed Jev calls.
-# Raised to 42,000 on 2026-10-11 for the runs on every example, which need 39,512: 2,723 saved calls and 36,789 new
-# ones. Claude Code proposed 42,000, and Rushab answered "you can cal jev". Raised to 51,839 on 2026-10-12 for the
-# 12,981 calls of the replaced run on mmlu_na, with 38,858 calls saved. Rushab: "increase man for jev no worries".
-# Raised to 52,336 on 2026-10-14 for the 497 calls of the yes/no run on MetaTool multi_tool, with 51,817 calls saved.
-# Rushab: "increase jev limit". Raised to 53,247 on 2026-10-18 for the 921 new calls of the yes/no run on the 1,000
-# HotpotQA questions of the copied run, with 52,326 calls saved. Rushab: "go for it". Raised to 53,277 on 2026-10-19 for
-# 30 calls that send 10 copied lists per dataset with random IDs as names, with 53,247 calls saved. Rushab: "send it".
-# Raised to 58,386 the same day for the 5,109 new calls of every copied list of MetaTool, HotpotQA and ECtHR with random
-# IDs as names, with 53,277 calls saved. Rushab: "run it now. increase eve limit as requeires".
-# Raised to 68,386 on 2026-10-21 for ChaosNLI, with 58,386 calls saved. Rushab: "Rais ejev limit by 10k".
-# Raised to 78,386 the same day for the 4,645 calls of the "own" runs on every ChaosNLI example, with 58,486 calls
-# saved. Rushab: "just go. increase jev budget by 10000".
-# Raised by 100,000 on 2026-10-22, by Rushab, for the "mixed" experiment.
-JEV_CALL_LIMIT = 178386
 # Requests sent to Jev at the same time. TypeSafe allows 80 requests per second.
 JEV_WORKERS = 8
 
@@ -756,7 +728,7 @@ ANNOTATOR_PAGE_SIZE = (13.0, (4.0, 2.4))
 ANNOTATOR_PAPER_SIZE = (6.3, (2.0, 1.2))
 # The size of the ChaosNLI gap chart, which has one row: the width and the height of the row.
 ANNOTATOR_GAP_PAGE_SIZE = (13.0, 4.0)
-ANNOTATOR_GAP_PAPER_SIZE = (6.3, 2.0)
+ANNOTATOR_GAP_PAPER_SIZE = (6.3, 1.75)
 # The run of each dataset whose lists the allocation table of the paper counts, by the label of its row in
 # paper_runs.json, with the names of the lists it counts. MetaTool counts the 10 placements of the "mixed"
 # experiment, so its cells are means over them. HotpotQA and ECtHR count every rotation of the "own" experiment,
@@ -800,7 +772,6 @@ EXAMPLE_TABLE_ROWS = (
     ("metatool", "similar_tools", "metatool_position/2026-10-11_01", "released"),
     ("metatool", "scenario", "metatool_position/2026-10-11_01", "released"),
     ("metatool", "multi_tool", "metatool_removal/2026-10-11_01", "full"),
-    ("metatool", "reliability", "metatool_position/2026-10-11_01", "released"),
     ("hotpotqa", "validation", "hotpotqa_removal/2026-10-11_01", "full"),
     ("ecthr", "test", "ecthr_own/2026-10-11_01", "rotated_0"),
     ("chaosnli", "snli", "chaosnli_own/2026-10-21_01", "rotated_0"),
@@ -812,7 +783,6 @@ EXAMPLE_TITLES = {
     "similar_tools": "MetaTool, one correct tool among tools with similar descriptions",
     "scenario": "MetaTool, one correct tool among the tools of a scenario",
     "multi_tool": "MetaTool, two correct tools",
-    "reliability": "MetaTool, no correct tool",
     "validation": "HotpotQA, two passages support the answer",
     "test": "ECtHR, the articles a case violates",
     "snli": "ChaosNLI SNLI, the votes of 100 annotators",
@@ -853,7 +823,10 @@ THRESHOLD_PAPER_DETAIL_TABLE = "threshold_detail"
 # The width of the reliability diagram of the yes/no answers and the heights of its two rows, the diagram and its
 # distance from the diagonal, in inches: on a page of docs/, and across the two columns of the paper.
 RELIABILITY_PAGE_SIZE = (13.0, (4.0, 2.4))
-RELIABILITY_PAPER_SIZE = (6.3, (2.0, 1.2))
+RELIABILITY_PAPER_SIZE = (6.3, (1.75, 1.1))
+# The gaps of the constrained layout of a figure of the paper: the padding around each panel and the space between
+# panels, as fractions of the figure.
+PAPER_FIGURE_PADS = {"w_pad": 0.01, "h_pad": 0.01, "wspace": 0.03, "hspace": 0.02}
 # The resolution of every figure, in dots per inch: the pixels of a PNG and of any raster part of a PDF. Rushab asked
 # for 600 dpi on 2026-10-19.
 FIGURE_DPI = 600

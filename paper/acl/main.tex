@@ -1,0 +1,67 @@
+% The anonymous ACL submission, a copy that does not read any file outside this folder.
+% Build: tectonic paper/acl/main.tex
+\def\reviewversion{}
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{capt-of}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{amsfonts}
+\usepackage{nicefrac}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+% The ACL format puts table captions below the table.
+\def\captionsbelow{}
+\floatstyle{plain}
+\restylefloat{table}
+
+
+
+\title{When Multiple Choices Are Correct:\\Asymmetric Probability Allocation in Jev and Other Decision Models}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\input{sections/abstract_acl}
+\end{abstract}
+
+\input{sections/introduction}
+
+\input{sections/related}
+
+\input{sections/setup}
+
+\input{sections/results}
+
+\input{sections/conclusion}
+
+\input{sections/limitations}
+
+% acl.sty sets the bibliography style acl_natbib.
+\bibliography{references}
+
+% ---------------------------------------------------------------------------------------------------------------------
+\appendix
+
+\input{sections/availability}
+
+\input{sections/appendix}
+
+\end{document}

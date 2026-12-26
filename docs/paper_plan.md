@@ -107,6 +107,22 @@ On MetaTool `multi_tool` with "Choose one of them.", the highest correct tool mi
 | MMLU, 4 random distractors and NOTA, share of the answers that are NOTA | 1.00 | 1.00 | 1.00 |
 | MMLU, the 3 distractors of the question and NOTA, share of the answers that are NOTA | 0.79 | 0.86 | 0.59 |
 
+Rushab, 2026-10-27: this property is removed from the paper. Its lists hold no correct option, so they do not measure how a model splits its probability over several correct options. Whether a model selects NOTA is a question of accuracy and abstention, which Tam et al. (2025) and Wang et al. (2025) study. MetaTool does not support the run with NOTA. The distractors of a MetaTool list are the 9 tools most similar to the correct tool, and one of them may still solve the query once the correct tool is removed. The label "None" of that run is not verified, and only a pilot on 50 queries was made (`results/metatool_absent/2026-10-07_01`). The results stay here as a possible basis of another paper. The appendix section of the paper is `paper/sections/appendix/abstention.tex` at commit `61ecc78`.
+
+The runs on every example of 2026-10-11, from the tables `paper/tables/abstention.tex` and `paper/tables/nota.tex`. Their results folders are in the group "3. Abstention" of `scripts/definitions/paper_runs.json`.
+
+| Lists with no correct option | Jev | Liquid d1 | GPT-6 Luna Decisions |
+|---|---|---|---|
+| MetaTool, 5 random tools, mean confidence | 0.78 | 0.74 | 0.79 |
+| HotpotQA, 5 random passages, mean confidence | 0.58 | 0.49 | 0.71 |
+| MetaTool, 4 distractors of the example, mean confidence | 0.80 | 0.77 | 0.78 |
+| HotpotQA, the passages without the supporting passages, mean confidence | 0.61 | 0.67 | 0.65 |
+| ECtHR, cases with no violated article, mean confidence | 0.83 | 0.87 | 0.87 |
+| MetaTool, 4 random tools and "None", share of the predictions that are "None" | 95% | 98% | 93% |
+| HotpotQA, 4 random passages and NOTA, share of the predictions that are NOTA | 100% | 100% | 100% |
+| HotpotQA, 4 distractors of the question and NOTA, share of the predictions that are NOTA | 84% | 88% | 79% |
+| ECtHR, the 10 articles and NOTA, cases with no violated article, share of the predictions that are NOTA | 37% | 7% | 17% |
+
 ### Property 4, calibration: MMLU with the 4 choices of the question
 
 | | Jev | Liquid d1 | GPT-6 Luna Decisions |

@@ -3,7 +3,7 @@
 [![arXiv](https://img.shields.io/badge/arXiv-2610.29217-b31b1b.svg)](https://arxiv.org/abs/2610.29217)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-**Paper** [arxiv.org/abs/2610.29217](https://arxiv.org/abs/2610.29217) ([PDF](https://arxiv.org/pdf/2610.29217), [HTML](https://arxiv.org/html/2610.29217)) by Rushab Munot, 2026. The paper version is tagged [`arxiv-v1`](https://github.com/Rushab1/gr-jev/tree/arxiv-v1).
+**Paper** [arxiv.org/abs/2610.29217](https://arxiv.org/abs/2610.29217) ([PDF](https://arxiv.org/pdf/2610.29217), [HTML](https://arxiv.org/html/2610.29217)) by Rushab Munot and Matteo Agius-D'Arrigo, 2026. Version 2 of the paper is tagged [`v-2`](https://github.com/Rushab1/gr-jev/tree/v-2), and version 1 is tagged [`arxiv-v1`](https://github.com/Rushab1/gr-jev/tree/arxiv-v1).
 
 ## What goes wrong
 
@@ -68,7 +68,7 @@ The example from TypeSafe's own documentation, where we send five identical copi
 ```bibtex
 @misc{munot2026multiple,
   title         = {When Multiple Choices Are Correct: Asymmetric Probability Allocation in Jev and Other Decision Models},
-  author        = {Munot, Rushab},
+  author        = {Munot, Rushab and Agius-D'Arrigo, Matteo},
   year          = {2026},
   eprint        = {2610.29217},
   archivePrefix = {arXiv},

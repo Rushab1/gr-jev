@@ -33,6 +33,12 @@ def test_a_correct_choice_is_marked_and_a_choice_with_no_probability_is_zero() -
 def test_a_block_gives_the_name_the_query_the_column_names_and_one_row_per_choice() -> None:
     lines = block(SHOWN)
     assert rf"\textbf{{{SHOWN.title}}}" in lines[1]
-    assert r"Premise: a \& b" in lines[2]
-    assert lines[5].startswith("Choice & Annotators & Jev")
-    assert len(lines) == 10 + len(SHOWN.choices)
+    assert r"Premise: a \& b" in lines[1]
+    assert lines[3].startswith("Choice & Annotators & Jev")
+    assert len(lines) == 9 + len(SHOWN.choices)
+
+
+def test_an_example_without_annotators_has_no_annotators_column() -> None:
+    plain = Shown(SHOWN.title, SHOWN.query, SHOWN.choices, SHOWN.labels, {}, SHOWN.probabilities)
+    assert block(plain)[3].startswith("Choice & Jev")
+    assert choice_row(plain, "entailment").startswith("entailment & 0.85 & 0.00")

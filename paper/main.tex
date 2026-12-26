@@ -13,7 +13,12 @@
 %   review                an anonymous submission, with line numbers and page numbers
 %   final                 the camera-ready version, with the author shown and without page numbers (the default)
 \documentclass[11pt]{article}
+% paper/review.tex defines \reviewversion and reads this file, for the anonymous submission.
+\ifdefined\reviewversion
+\usepackage[review]{acl}
+\else
 \usepackage[preprint]{acl}
+\fi
 
 \usepackage{times}
 \usepackage{latexsym}
@@ -34,13 +39,19 @@
 \usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta}
+% The ACL format puts table captions below the table. The arXiv version keeps them above.
+\ifdefined\reviewversion
+\def\captionsbelow{}
+\floatstyle{plain}
+\restylefloat{table}
+\fi
 
 
 % ---------------------------------------------------------------------------------------------------------------------
 % Metadata
 % ---------------------------------------------------------------------------------------------------------------------
-% Author:          Rushab Munot, independent researcher, no affiliation
-% Contact:         to be decided
+% Authors:         Rushab Munot, Matteo Agius-D'Arrigo
+% Contact:         rushab@outersignal.com, matteo@outersignal.com
 % arXiv category:  cs.CL (to be confirmed)
 % Licence:         to be decided
 % Version, date:   draft of 2026-10-11
@@ -51,8 +62,10 @@
 
 \author{%
   Rushab Munot \\
-  Independent Researcher \\
-  % \texttt{email to be decided} \\
+  \texttt{rushab@outersignal.com} \\
+  \And
+  Matteo Agius-D'Arrigo \\
+  \texttt{matteo@outersignal.com} \\
 }
 
 \begin{document}
@@ -60,7 +73,11 @@
 \maketitle
 
 \begin{abstract}
+\ifdefined\reviewversion
+\input{sections/abstract_acl}
+\else
 \input{sections/abstract}
+\fi
 \end{abstract}
 
 \input{sections/introduction}

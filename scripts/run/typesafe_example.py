@@ -2,7 +2,7 @@
 next to the answer of the model.
 
 The request is in src/grjev/stimuli/tickets.json. The response is saved like every response, so a second run of the
-command calls nothing. A call to Jev counts towards JEV_CALL_LIMIT.
+command calls nothing.
 """
 
 import argparse
@@ -10,7 +10,7 @@ import argparse
 from dotenv import load_dotenv
 
 from grjev.constants import GATEWAY_MODELS, JEV_MODEL, TICKETS_FILE
-from grjev.jev import ChoiceAnswer, JevRequest, ask, check_call_limit, response_path
+from grjev.jev import ChoiceAnswer, JevRequest, ask, response_path
 from grjev.tickets import read_stimuli
 
 
@@ -27,7 +27,6 @@ def main() -> None:
     load_dotenv()
     stimuli = read_stimuli(TICKETS_FILE)
     request = JevRequest.model_validate(stimuli.typesafe_request | {"model": args.model})
-    check_call_limit(not response_path(request).exists(), args.model)
     response = ask(request)
     if response is None:
         raise RuntimeError(f"{args.model} rejected the request")

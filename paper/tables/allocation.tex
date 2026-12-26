@@ -2,7 +2,7 @@
 \toprule
  & \multicolumn{3}{c}{MetaTool, 2 correct} & \multicolumn{3}{c}{HotpotQA, 2 correct} & \multicolumn{3}{c}{ECtHR, 2 to 4 correct} \\
 \cmidrule(lr){2-4} \cmidrule(lr){5-7} \cmidrule(lr){8-10}
-Model & Gap & Ranked & Below $1/n$ & Gap & Ranked & Below $1/n$ & Gap & Ranked & Below $1/n$ \\
+Model & Gap & Ranked & \ifdefined\tmlrversion\shortstack[r]{Below\\$1/n$}\else Below $1/n$\fi & Gap & Ranked & \ifdefined\tmlrversion\shortstack[r]{Below\\$1/n$}\else Below $1/n$\fi & Gap & Ranked & \ifdefined\tmlrversion\shortstack[r]{Below\\$1/n$}\else Below $1/n$\fi \\
 \midrule
 Jev & 72 & 72\% & 46\% & 60 & 81\% & 31\% & 58 & 76\% & 38\% \\
 Liquid d1 & 56 & 67\% & 32\% & 55 & 85\% & 28\% & 57 & 73\% & 33\% \\

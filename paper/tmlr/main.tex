@@ -11,14 +11,18 @@
 %   preprint    the version with the author shown and without mentions of TMLR
 %   accepted    the camera-ready version
 \documentclass[10pt]{article}
+% The anonymous text of sections/availability.tex, without the link to the code.
+\def\reviewversion{}
+% The shared files leave the spacing of the tables at the values of the template.
+\def\tmlrversion{}
 \usepackage{tmlr}
 
 \usepackage[utf8]{inputenc}
-\usepackage{microtype}
-\usepackage{inconsolata}
 \usepackage[hypertexnames=false]{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
+\usepackage{array}
+\usepackage{capt-of}
 \usepackage{placeins}
 \usepackage{float}
 \usepackage{amsfonts}
@@ -33,20 +37,21 @@
 \makeatother
 \graphicspath{{../}}
 
-% The tables are sized for the ACL column of 7.7 cm. In the TMLR column of 16.5 cm, a table stretched to the column
-% width by \resizebox would grow larger than the text, and one set in \footnotesize would be small. Here a table only
-% shrinks to fit the column, and every table is set in \small. A table* spans both ACL columns, about the TMLR
-% width, and gets narrower space between columns to fit at that size.
-\usepackage{adjustbox}
+% Every table keeps the 10 point text and the column and caption spacing of the template. The shared files set some
+% tables smaller for the ACL column, and these lines undo that. As in the sample table of the template, a table is in
+% a center environment below its title.
 \usepackage{etoolbox}
-\renewcommand{\resizebox}[3]{\adjustbox{max width=#1}{#3}}
-\AtBeginEnvironment{table}{\small\let\footnotesize\small\let\scriptsize\small}
-\AtBeginEnvironment{table*}{\small\let\footnotesize\small\let\scriptsize\small\setlength{\tabcolsep}{4pt}}
+\let\plaincentering\centering
+\newcommand{\templatetable}{\let\small\normalsize\let\footnotesize\normalsize
+  \def\centering{\let\centering\plaincentering\begin{center}}}
+\AtBeginEnvironment{table}{\templatetable}
+\AtBeginEnvironment{table*}{\templatetable}
+\AtEndEnvironment{table}{\end{center}}
+\AtEndEnvironment{table*}{\end{center}}
 
-\title{When Multiple Choices Are Correct:\\Asymmetric Probability Allocation in Decision Models}
+\title{When Multiple Choices Are Correct:\\Asymmetric Probability Allocation in Jev and Other Decision Models}
 
-\author{\name Rushab Munot \\
-      \addr Independent Researcher}
+\author{Anonymous authors}
 
 \def\month{MM}
 \def\year{YYYY}
@@ -57,10 +62,14 @@
 \maketitle
 
 \begin{abstract}
-\input{sections/abstract}
+\input{sections/abstract}%
+% TMLR asks for a first-page footnote when an AI tool helped write the paper.
+\unskip\footnote{We used AI assistants (Claude Code and Codex) to help with code, analysis and writing. The authors reviewed all content and take full responsibility for it.}
 \end{abstract}
 
 \input{sections/introduction}
+
+\input{sections/related}
 
 \input{sections/setup}
 
@@ -76,8 +85,8 @@
 % ---------------------------------------------------------------------------------------------------------------------
 \appendix
 
-\input{sections/appendix}
-
 \input{sections/availability}
+
+\input{sections/appendix}
 
 \end{document}

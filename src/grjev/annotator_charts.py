@@ -14,7 +14,7 @@ from matplotlib.patches import Patch
 from matplotlib.ticker import PercentFormatter
 
 from grjev.annotators import Answer, Bin, gap_bins, reliability_bins
-from grjev.bin_charts import bin_ticks, draw_shares, share_axis
+from grjev.bin_charts import bin_ticks, draw_shares, paper_layout, share_axis
 from grjev.constants import (
     ANNOTATOR_BIN_EDGES,
     ANNOTATOR_GAP_PAGE_SIZE,
@@ -108,7 +108,7 @@ def gap_chart(answers: dict[str, dict[str, list[Answer]]], path: Path, paper: bo
     width, height = ANNOTATOR_GAP_PAPER_SIZE if paper else ANNOTATOR_GAP_PAGE_SIZE
     style = {"linewidth": 1.2 if paper else 1.6, "markersize": 3 if paper else 4}
     with matplotlib.rc_context({"font.size": 7 if paper else 10, "pdf.fonttype": 42}):
-        figure = Figure(figsize=(width, height + (0.4 if paper else 0.6)))
+        figure = Figure(figsize=(width, height + (0.4 if paper else 0.6)), layout="constrained" if paper else None)
         axes = figure.subplots(1, len(found), sharex=True, sharey=True, squeeze=False)[0]
         for column, (axis, (test_file, by_model)) in enumerate(zip(axes, found.items(), strict=True)):
             if len({tuple(part.count for part in bins) for bins in by_model.values()}) > 1:
@@ -129,7 +129,8 @@ def gap_chart(answers: dict[str, dict[str, list[Answer]]], path: Path, paper: bo
             axis.plot((0, 1), (0, 1), color="grey", linestyle=":", linewidth=1)
             examples = len({answer.example for answer in next(iter(answers[test_file].values()))})
             axis.set_title(f"{ANNOTATOR_TITLES[test_file]} ({examples:,} examples)")
-            axis.set_xlabel("Annotator gap")
+            if not paper:
+                axis.set_xlabel("Annotator gap")
             axis.set_xlim(0, 1)
             axis.set_ylim(0, 1.02)
             axis.tick_params(labelleft=True)
@@ -139,12 +140,13 @@ def gap_chart(answers: dict[str, dict[str, list[Answer]]], path: Path, paper: bo
                 behind.set_ylabel("Proportion of examples (log scale)", color="grey")
         axes[0].set_ylabel("Model gap")
         handles, labels = axes[0].get_legend_handles_labels()
-        figure.legend(
+        handles, labels = (
             [*handles, Patch(facecolor="grey", alpha=0.25, linewidth=0)],
             [*labels, "Proportion of examples"],
-            loc="lower center",
-            ncol=len(labels) + 1,
-            frameon=False,
         )
-        figure.tight_layout(rect=(0, 0.1, 1, 1))
+        if paper:
+            paper_layout(figure, axes, "Annotator gap", handles, labels)
+        else:
+            figure.legend(handles, labels, loc="lower center", ncol=len(labels), frameon=False)
+            figure.tight_layout(rect=(0, 0.1, 1, 1))
         figure.savefig(path, dpi=FIGURE_DPI)

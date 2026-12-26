@@ -1,0 +1,27 @@
+\raggedbottom
+% The submissions keep the float spacing of the venue style.
+\ifdefined\reviewversion\else
+% Tighter float spacing in the appendix: the gaps around tables and figures and between a caption and its table.
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{6pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{8pt plus 2pt minus 2pt}
+\captionsetup{skip=4pt}
+\fi
+% Two wide floats may share the top of a page.
+\renewcommand{\dbltopfraction}{0.9}
+\input{sections/appendix/example}
+\input{sections/appendix/runs}
+\input{sections/appendix/permutations}
+\input{sections/appendix/thresholds}
+\input{sections/appendix/tables}
+\input{sections/appendix/position}
+\input{sections/appendix/calibration}
+\input{sections/appendix/lists}
+% The examples are not a float. The floats before them are placed first.
+\FloatBarrier
+\input{sections/appendix/examples}
+\input{sections/appendix/refusals}
+\input{sections/appendix/intervals}
+\input{sections/appendix/considerations}
